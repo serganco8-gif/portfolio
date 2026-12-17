@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 920" role="img" aria-labelledby="title desc">
+  <title id="title">Портрет-заглушка Сергея Антипова</title>
+  <desc id="desc">Абстрактная открытка с инициалами СА в бирюзово-голубых тонах. Замените файл photo.jpg на свою фотографию.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9e8e8"/>
+      <stop offset=".55" stop-color="#b6cae0"/>
+      <stop offset="1" stop-color="#9fc2c7"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".0"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="920" fill="url(#bg)"/>
+
+  <circle cx="140" cy="150" r="190" fill="#f3ec9e" opacity=".78" filter="url(#blur)"/>
+  <circle cx="690" cy="760" r="230" fill="#52b6bc" opacity=".62" filter="url(#blur)"/>
+  <circle cx="680" cy="130" r="150" fill="#f6d5cd" opacity=".72" filter="url(#blur)"/>
+
+  <g opacity=".5" stroke="#ffffff" stroke-width="1.5" fill="none">
+    <circle cx="400" cy="410" r="272"/>
+    <circle cx="400" cy="410" r="212"/>
+    <path d="M400 138v544M128 410h544"/>
+    <path d="M400 138 264 682M400 138l136 544" opacity=".55"/>
+  </g>
+
+  <path d="M-40 600 840 340v86L-40 686Z" fill="url(#band)"/>
+
+  <g transform="translate(400 430)">
+    <text x="0" y="72" text-anchor="middle" font-family="Onest, 'Segoe UI', Arial, sans-serif" font-size="268" font-weight="600" letter-spacing="-14" fill="#2b2c2e">СА</text>
+  </g>
+
+  <g transform="translate(400 694)" font-family="Onest, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+    <rect x="-178" y="-34" width="356" height="58" rx="29" fill="#ffffff" opacity=".82"/>
+    <text x="0" y="4" font-size="21" font-weight="600" letter-spacing="4" fill="#2b2c2e">СЕРГЕЙ АНТИПОВ</text>
+  </g>
+
+  <circle cx="698" cy="86" r="17" fill="#52b6bc"/>
+  <circle cx="92" cy="836" r="11" fill="#ffffff" opacity=".85"/>
+</svg>

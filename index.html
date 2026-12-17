@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1f1f2">
+    <meta name="description" content="Портфолио Сергея Антипова — студента Южно-Уральского государственного технического колледжа, будущего специалиста в области геодезии.">
+    <title>Сергей Антипов — портфолио студента · будущий геодезист</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#about">Перейти к содержанию</a>
+
+    <!-- Шапка -->
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="#home" aria-label="Сергей Антипов — на главную">
+                <span class="brand__mark" aria-hidden="true">СА</span>
+                <span class="brand__text">
+                    <span class="brand__name">Сергей Антипов</span>
+                    <span class="brand__sub">портфолио студента · ЮУрГТК</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="#about">Обо мне</a>
+                <a href="#education">Путь</a>
+                <a href="#skills">Навыки</a>
+                <a href="#hobbies">Увлечения</a>
+                <a href="#future">Цели</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="header-cta" href="./resume.html" aria-label="Открыть резюме">
+                    <span class="header-cta__text">Резюме</span>
+                    <span class="header-cta__icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                    <span>Меню</span>
+                    <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu__inner">
+            <nav class="mobile-menu__list" aria-label="Мобильная навигация">
+                <a href="#about">Обо мне <span>01</span></a>
+                <a href="#education">Образование и путь <span>02</span></a>
+                <a href="#skills">Навыки <span>03</span></a>
+                <a href="#hobbies">Увлечения <span>04</span></a>
+                <a href="#future">Карьерная цель <span>05</span></a>
+                <a href="#contact">Контакты <span>06</span></a>
+                <a href="./resume.html">Резюме <span>PDF</span></a>
+            </nav>
+            <div class="mobile-menu__foot">
+                <span>Челябинск · ЮУрГТК · 2026</span>
+                <a href="mailto:sreldovsiport@gmail.com">sreldovsiport@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="panel panel--hero hero" id="home" aria-labelledby="hero-title">
+            <div class="hero__blobs" aria-hidden="true">
+                <span class="blob blob--teal"></span>
+                <span class="blob blob--blue"></span>
+                <span class="blob blob--yellow"></span>
+                <span class="blob blob--coral"></span>
+            </div>
+
+            <div class="hero__top">
+                <span class="chip"><span class="chip__dot" aria-hidden="true"></span>Портфолио личностного роста · 2026</span>
+                <span class="hero__coords">Челябинск · Россия</span>
+            </div>
+
+            <div class="spin-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                    <defs>
+                        <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+                    </defs>
+                    <text><textPath href="#badge-circle">ПОРТФОЛИО · СТУДЕНТ · 2026 · </textPath></text>
+                </svg>
+                <span class="spin-badge__core">СА</span>
+            </div>
+
+            <div class="hero__center">
+                <p class="hero__eyebrow">Строительство · Техника · Геодезия</p>
+                <h1 class="hero__title" id="hero-title">
+                    <span class="line-1">Сергей</span>
+                    <span class="line-2">Антипов</span>
+                </h1>
+                <p class="hero__lead">Студент Южно-Уральского государственного технического колледжа. Учусь на строительстве и эксплуатации зданий и сооружений, а своё будущее связываю с геодезией.</p>
+                <div class="hero__actions">
+                    <a class="pill pill--dark" href="./resume.html">
+                        Смотреть резюме
+                        <span class="pill__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </span>
+                    </a>
+                    <a class="pill pill--white" href="#about">
+                        Моя история
+                        <span class="pill__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero__bottom">
+                <div class="hero__status">
+                    <span class="hero__status-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                    </span>
+                    <span>ЮУрГТК · очная форма<br><strong>Открыт к практике и стажировке</strong></span>
+                </div>
+                <a class="scroll-cue" href="#about" aria-label="Прокрутить к разделу «Обо мне»">
+                    <span class="scroll-cue__mouse" aria-hidden="true"></span>
+                    Листайте
+                </a>
+                <div class="hero__meta">
+                    <strong>Строительство → Геодезия</strong>
+                    1 декабря 2009 · Российская Федерация
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. Обо мне -->
+        <section class="panel panel--lav" id="about" aria-labelledby="about-title">
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">01 / 06</span>
+                <div>
+                    <p class="kicker">Автобиография</p>
+                    <h2 class="section-title" id="about-title">Обо мне</h2>
+                </div>
+                <p class="head-note">Студент, техник-любитель и человек, который любит разбираться в деталях.</p>
+            </div>
+
+            <div class="about-grid">
+                <figure class="portrait reveal">
+                    <span class="portrait__sticker">Студент ЮУрГТК</span>
+                    <div class="portrait__frame">
+                        <!-- Своё фото: просто положите файл photo.jpg — он подставится автоматически -->
+                        <img class="portrait__img" src="./portrait-placeholder.svg" data-photo="./photo.jpg" data-fallback="./portrait-placeholder.svg" onerror="this.onerror=null;this.src='./portrait-placeholder.svg';" alt="Сергей Антипов" width="800" height="920">
+                    </div>
+                    <figcaption class="portrait__badge">
+                        <span class="portrait__badge-mark" aria-hidden="true">СА</span>
+                        Сергей Антипов · 2026
+                    </figcaption>
+                </figure>
+
+                <div class="about-copy reveal" style="--delay: 90ms">
+                    <p class="lead">Я — студент Южно-Уральского государственного технического колледжа, обучаюсь по специальности «Строительство и эксплуатация зданий и сооружений».</p>
+                    <p>Увлекаюсь компьютерной техникой и консольными играми, самостоятельно разбираюсь в ремонте и сборке ПК, умею монтировать видео и работать в Photoshop.</p>
+                    <p>В будущем планирую работать в направлении геодезии, а сборку ПК на заказ рассматриваю как хобби и дополнительный заработок. Цель поиска работы — получить практический опыт и развиваться в выбранной сфере, параллельно применяя свои технические навыки.</p>
+                    <ul class="quality-list" aria-label="Личные качества">
+                        <li>Усидчивый</li>
+                        <li>Внимательный к деталям</li>
+                        <li>Быстро обучаюсь новому</li>
+                        <li>Ответственный</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="facts-grid">
+                <article class="fact-card fact-card--yellow reveal">
+                    <div class="fact-card__top"><span>Дата рождения</span><span class="fact-card__num">01</span></div>
+                    <p class="fact-card__value">1 декабря 2009<small>Челябинск, Россия</small></p>
+                </article>
+                <article class="fact-card fact-card--blue reveal" style="--delay: 70ms">
+                    <div class="fact-card__top"><span>Гражданство</span><span class="fact-card__num">02</span></div>
+                    <p class="fact-card__value">Российская Федерация<small>Пол: мужской</small></p>
+                </article>
+                <article class="fact-card reveal" style="--delay: 140ms">
+                    <div class="fact-card__top"><span>Образование</span><span class="fact-card__num">03</span></div>
+                    <p class="fact-card__value">Среднее специальное<small>Обучаюсь в настоящее время</small></p>
+                </article>
+                <article class="fact-card fact-card--coral reveal" style="--delay: 210ms">
+                    <div class="fact-card__top"><span>Семейное положение</span><span class="fact-card__num">04</span></div>
+                    <p class="fact-card__value">Не женат<small>Служба в армии: не служил</small></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 02. Образование и путь -->
+        <section class="panel" id="education" aria-labelledby="education-title">
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">02 / 06</span>
+                <div>
+                    <p class="kicker">Образование</p>
+                    <h2 class="section-title" id="education-title">Образование<br>и путь</h2>
+                </div>
+                <p class="head-note">От колледжа — к профессии. Три шага, которые уже происходят в моей жизни.</p>
+            </div>
+
+            <article class="edu-card reveal">
+                <div class="edu-card__main">
+                    <span class="chip"><span class="chip__dot" aria-hidden="true"></span>Сейчас · очная форма</span>
+                    <h3 class="edu-card__title">Южно-Уральский государственный технический колледж</h3>
+                    <p class="edu-card__specialty">Специальность: «Строительство и эксплуатация зданий и сооружений»</p>
+                    <div class="edu-card__meta">
+                        <span>Обучаюсь в настоящее время</span>
+                        <span>Среднее специальное (обучаюсь)</span>
+                        <span>Очная форма обучения</span>
+                    </div>
+                </div>
+                <div class="edu-card__aside" aria-hidden="true">
+                    <span class="edu-card__aside-label">Учебное заведение</span>
+                    <span class="edu-card__abbr">ЮУрГТК</span>
+                    <span class="edu-card__aside-note">Базовые знания в строительстве и эксплуатации зданий и сооружений, работа с документацией.</span>
+                </div>
+            </article>
+
+            <div class="path-grid">
+                <article class="path-card path-card--now reveal">
+                    <div class="path-card__num"><span>Шаг 01</span><i aria-hidden="true"></i></div>
+                    <span class="path-card__status">Сейчас</span>
+                    <h3 class="path-card__title">Студент ЮУрГТК</h3>
+                    <p class="path-card__text">Осваиваю специальность «Строительство и эксплуатация зданий и сооружений»: изучаю основы профессии и работаю с документацией.</p>
+                </article>
+                <article class="path-card reveal" style="--delay: 80ms">
+                    <div class="path-card__num"><span>Шаг 02</span><i aria-hidden="true"></i></div>
+                    <span class="path-card__status">Параллельно</span>
+                    <h3 class="path-card__title">Техника и медиа</h3>
+                    <p class="path-card__text">Самостоятельно разбираюсь в ремонте и сборке ПК, монтирую видео, работаю в Photoshop и After Effects, делаю сайты.</p>
+                </article>
+                <article class="path-card reveal" style="--delay: 160ms">
+                    <div class="path-card__num"><span>Шаг 03</span><i aria-hidden="true"></i></div>
+                    <span class="path-card__status">Впереди</span>
+                    <h3 class="path-card__title">Геодезия</h3>
+                    <p class="path-card__text">Планирую получить практический опыт и развиваться в выбранной сфере — геодезии, применяя технические навыки.</p>
+                </article>
+            </div>
+
+            <div class="notes-row reveal">
+                <p class="note-pill"><span class="note-pill__mark" aria-hidden="true">→</span><span><strong>Опыт работы:</strong> пока нет — впереди первая практика</span></p>
+                <p class="note-pill"><span class="note-pill__mark" aria-hidden="true">+</span><span><strong>Курсы и тренинги:</strong> пока нет — только в планах</span></p>
+            </div>
+        </section>
+
+        <!-- 03. Навыки -->
+        <section class="panel panel--lav" id="skills" aria-labelledby="skills-title">
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">03 / 06</span>
+                <div>
+                    <p class="kicker">Навыки</p>
+                    <h2 class="section-title" id="skills-title">Навыки<br>и технологии</h2>
+                </div>
+                <p class="head-note">То, что уже умею применять на практике — от работы с документами до монтажа видео.</p>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card skill-card--pro reveal">
+                    <div class="skill-card__head">
+                        <span class="skill-card__label">Профессиональные навыки</span>
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="skill-card__title">Строительство и документация</h3>
+                    <ul class="check-list">
+                        <li>Базовые знания в области строительства и эксплуатации зданий и сооружений</li>
+                        <li>Уверенное владение офисными программами</li>
+                        <li>Умение работать с документацией</li>
+                        <li>Видеомонтаж и обработка изображений</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card skill-card--lang reveal" style="--delay: 80ms">
+                    <div class="skill-card__head">
+                        <span class="skill-card__label">Иностранные языки</span>
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="skill-card__title">Английский и немецкий</h3>
+                    <div class="lang-list">
+                        <div class="lang-row">
+                            <span class="lang-row__name">Английский<small>Базовый уровень</small></span>
+                            <span class="lang-row__level">уровень <strong>A1</strong></span>
+                        </div>
+                        <div class="lang-row">
+                            <span class="lang-row__name">Немецкий<small>Начальный уровень</small></span>
+                            <span class="lang-row__level">уровень <strong>A2</strong></span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="skill-card skill-card--media reveal">
+                    <div class="skill-card__head">
+                        <span class="skill-card__label">Графика и видео</span>
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="skill-card__title">Монтаж и креатив</h3>
+                    <p class="skill-card__text">Обрабатываю изображения и собираю видеоролики — от идеи до готового результата.</p>
+                    <ul class="tags">
+                        <li>Adobe Photoshop</li>
+                        <li>After Effects</li>
+                        <li>CapCut</li>
+                        <li>Монтаж видео</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card skill-card--hard reveal" style="--delay: 70ms">
+                    <div class="skill-card__head">
+                        <span class="skill-card__label">Железо</span>
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4" rx=".6"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="skill-card__title">Ремонт и сборка ПК</h3>
+                    <p class="skill-card__text">Разбираюсь в компьютерной технике и умею собирать компьютеры под задачу.</p>
+                    <ul class="tags">
+                        <li>Ремонт ПК</li>
+                        <li>Сборка ПК</li>
+                        <li>Сборка на заказ</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card skill-card--digital reveal" style="--delay: 140ms">
+                    <div class="skill-card__head">
+                        <span class="skill-card__label">Документы и сервисы</span>
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H8z"/><path d="M16 3v4h4M4 7v14h2M11 12h5M11 16h5"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="skill-card__title">Цифровая среда</h3>
+                    <p class="skill-card__text">Уверенно работаю с документами, почтой и несложными сайтами.</p>
+                    <ul class="tags">
+                        <li>Microsoft Word</li>
+                        <li>Работа с документами</li>
+                        <li>Работа с почтой</li>
+                        <li>Сайтостроение</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04. Хобби -->
+        <section class="panel" id="hobbies" aria-labelledby="hobbies-title">
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">04 / 06</span>
+                <div>
+                    <p class="kicker">Вне учёбы</p>
+                    <h2 class="section-title" id="hobbies-title">Хобби<br>и увлечения</h2>
+                </div>
+                <p class="head-note">Компьютерная техника, игры и творчество — то, что заряжает и дополняет профессию.</p>
+            </div>
+
+            <div class="hobby-grid">
+                <article class="hobby-card hobby-card--pc reveal">
+                    <span class="hobby-card__label">Железо · сборка</span>
+                    <h3 class="hobby-card__title">Компьютерная техника</h3>
+                    <p class="hobby-card__text">Увлекаюсь компьютерной техникой: самостоятельно разбираюсь в ремонте и сборке ПК. Сборка компьютеров на заказ — хобби, которое может стать дополнительным заработком.</p>
+                    <ul class="tags">
+                        <li>Ремонт</li>
+                        <li>Сборка</li>
+                        <li>Сборка на заказ</li>
+                    </ul>
+                    <span class="hobby-card__art" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h3"/></svg>
+                    </span>
+                </article>
+
+                <article class="hobby-card hobby-card--games reveal" style="--delay: 80ms">
+                    <span class="hobby-card__label">Отдых · впечатления</span>
+                    <h3 class="hobby-card__title">Консольные игры</h3>
+                    <p class="hobby-card__text">Увлекаюсь консольными играми — хороший способ переключиться, отдохнуть и провести время с интересом.</p>
+                    <span class="hobby-card__art" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.7 1.7a2.3 2.3 0 0 1-3.8.6L15.5 15h-7l-1.6 2.3a2.3 2.3 0 0 1-3.8-.6L2.4 15A5 5 0 0 1 7 8Z"/><path d="M7.5 11v3M6 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg>
+                    </span>
+                </article>
+
+                <article class="hobby-card hobby-card--media reveal">
+                    <div class="hobby-card__copy">
+                        <span class="hobby-card__label">Творчество · медиа</span>
+                        <h3 class="hobby-card__title">Видео, графика и сайты</h3>
+                        <p class="hobby-card__text">Монтирую видео, обрабатываю изображения в Photoshop и делаю сайты. Творческие навыки дополняют технические и помогают красиво показывать результат.</p>
+                        <ul class="tags">
+                            <li>After Effects</li>
+                            <li>Photoshop</li>
+                            <li>CapCut</li>
+                            <li>Сайтостроение</li>
+                        </ul>
+                    </div>
+                    <div class="media-marquee" aria-hidden="true">
+                        <div class="media-tile"><span class="media-tile__mark">Ae</span><span>After Effects<br>эффекты и титры</span></div>
+                        <div class="media-tile"><span class="media-tile__mark">Ps</span><span>Photoshop<br>обработка фото</span></div>
+                        <div class="media-tile"><span class="media-tile__mark">Cc</span><span>CapCut<br>быстрый монтаж</span></div>
+                        <div class="media-tile"><span class="media-tile__mark">&lt;/&gt;</span><span>Сайты<br>HTML и CSS</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 05. Карьерная цель -->
+        <section class="panel panel--lav" id="future" aria-labelledby="future-title">
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">05 / 06</span>
+                <div>
+                    <p class="kicker">Карьерная цель</p>
+                    <h2 class="section-title" id="future-title">Будущее —<br><em>геодезия</em></h2>
+                </div>
+                <p class="head-note">Хочу получить практический опыт и расти в выбранной сфере, применяя технические навыки.</p>
+            </div>
+
+            <div class="future-grid">
+                <article class="goal-card reveal">
+                    <div>
+                        <span class="kicker">Цель поиска работы</span>
+                        <h3 class="goal-card__title">Получить практический опыт и развиваться в выбранной сфере</h3>
+                        <p class="goal-card__text">В будущем планирую работать в направлении геодезии. Параллельно рассматриваю сборку ПК на заказ как хобби и дополнительный заработок.</p>
+                    </div>
+                    <p class="goal-card__quote">
+                        <span class="goal-card__quote-mark" aria-hidden="true">→</span>
+                        <span>Опыта работы пока нет — готов учиться, быстро осваивать новое и применять навыки на практике.</span>
+                    </p>
+                </article>
+
+                <article class="ladder reveal" style="--delay: 90ms">
+                    <div class="ladder__head">
+                        <h3 class="ladder__title">Лестница карьерного роста</h3>
+                        <span class="ladder__step-count">4 ступени</span>
+                    </div>
+                    <ol class="ladder__list">
+                        <li class="ladder__item ladder__item--now">
+                            <span class="ladder__num">01</span>
+                            <span class="ladder__body"><strong>Студент ЮУрГТК</strong><small>Учусь и осваиваю основы профессии</small></span>
+                            <span class="ladder__tag">Сейчас</span>
+                        </li>
+                        <li class="ladder__item">
+                            <span class="ladder__num">02</span>
+                            <span class="ladder__body"><strong>Практика</strong><small>Первый опыт и реальные задачи</small></span>
+                            <span class="ladder__tag">Шаг 2</span>
+                        </li>
+                        <li class="ladder__item ladder__item--goal">
+                            <span class="ladder__num">03</span>
+                            <span class="ladder__body"><strong>Специалист в области геодезии</strong><small>Работа по выбранному направлению</small></span>
+                            <span class="ladder__tag">Цель</span>
+                        </li>
+                        <li class="ladder__item">
+                            <span class="ladder__num">04</span>
+                            <span class="ladder__body"><strong>Профессионал своего дела</strong><small>Развитие и рост в профессии</small></span>
+                            <span class="ladder__tag">Рост</span>
+                        </li>
+                    </ol>
+                </article>
+            </div>
+
+            <div class="conditions">
+                <article class="condition condition--salary reveal">
+                    <span class="condition__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l4 5 4-5M12 13v5M8.5 14h7"/></svg>
+                    </span>
+                    <span><span class="condition__label">Желаемая зарплата</span><span class="condition__value">80 000 – 90 000 ₽</span></span>
+                </article>
+                <article class="condition condition--schedule reveal" style="--delay: 70ms">
+                    <span class="condition__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                    </span>
+                    <span><span class="condition__label">График и занятость</span><span class="condition__value">Полная занятость · полный рабочий день</span></span>
+                </article>
+                <article class="condition reveal" style="--delay: 140ms">
+                    <span class="condition__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg>
+                    </span>
+                    <span><span class="condition__label">Опыт работы</span><span class="condition__value">Пока нет — впереди практика</span></span>
+                </article>
+            </div>
+        </section>
+
+        <!-- 06. Контакты -->
+        <section class="panel panel--dark contact-panel" id="contact" aria-labelledby="contact-title">
+            <div class="contact-blobs" aria-hidden="true">
+                <span class="blob blob--teal"></span>
+                <span class="blob blob--coral"></span>
+            </div>
+
+            <div class="panel-head reveal">
+                <span class="counter" aria-hidden="true">06 / 06</span>
+                <div>
+                    <p class="kicker">Контакты</p>
+                    <h2 class="section-title" id="contact-title">Давайте<br>знакомиться</h2>
+                </div>
+                <p class="head-note">Открыт к практике, стажировке и интересным задачам.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="reveal">
+                    <p class="contact-layout__lead">Если вам близок мой подход и есть предложение о практике или работе — напишите или позвоните. Буду рад знакомству и новым задачам.</p>
+                    <div class="contact-actions">
+                        <a class="pill pill--teal" href="mailto:sreldovsiport@gmail.com">
+                            Написать на почту
+                            <span class="pill__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                            </span>
+                        </a>
+                        <a class="pill pill--ghost" href="tel:+79951250728">
+                            Позвонить
+                            <span class="pill__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <ul class="contact-list reveal" style="--delay: 90ms">
+                    <li class="contact-row">
+                        <span class="contact-row__body">
+                            <span class="contact-row__label">Телефон · основной</span>
+                            <a class="contact-row__value" href="tel:+79951250728">+7 (995) 125-07-28</a>
+                        </span>
+                        <button class="copy-btn" type="button" data-copy="+7 (995) 125-07-28" data-copy-label="Телефон скопирован" aria-label="Скопировать номер +7 (995) 125-07-28" title="Скопировать номер">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                        </button>
+                    </li>
+                    <li class="contact-row">
+                        <span class="contact-row__body">
+                            <span class="contact-row__label">Телефон · дополнительный</span>
+                            <a class="contact-row__value" href="tel:+79068947625">+7 (906) 894-76-25</a>
+                        </span>
+                        <button class="copy-btn" type="button" data-copy="+7 (906) 894-76-25" data-copy-label="Телефон скопирован" aria-label="Скопировать номер +7 (906) 894-76-25" title="Скопировать номер">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                        </button>
+                    </li>
+                    <li class="contact-row">
+                        <span class="contact-row__body">
+                            <span class="contact-row__label">Электронная почта</span>
+                            <a class="contact-row__value" href="mailto:sreldovsiport@gmail.com">sreldovsiport@gmail.com</a>
+                        </span>
+                        <button class="copy-btn" type="button" data-copy="sreldovsiport@gmail.com" data-copy-label="Почта скопирована" aria-label="Скопировать адрес почты sreldovsiport@gmail.com" title="Скопировать адрес">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <a class="footer-brand" href="#home"><span class="footer-brand__mark" aria-hidden="true">СА</span>Сергей Антипов</a>
+            <div class="footer-links">
+                <span>© 2026 · Портфолио личностного роста</span>
+                <a href="./resume.html">Резюме</a>
+                <a href="#contact">Контакты</a>
+            </div>
+            <a class="to-top" href="#home">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+</body>
+</html>
