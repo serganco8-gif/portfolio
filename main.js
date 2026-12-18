@@ -321,6 +321,46 @@ function initBuddy() {
         window.addEventListener("blur", resetLook);
     }
 
+    /* --- Моргание: изредка закрывает глаза; при мурлыканье они закрыты (CSS) --- */
+    let blinkTimer = 0;
+    let blinkOpenTimer = 0;
+    let secondBlinkTimer = 0;
+
+    const closeLids = (ms) => {
+        buddy.classList.add("is-blinking");
+        window.clearTimeout(blinkOpenTimer);
+        blinkOpenTimer = window.setTimeout(() => buddy.classList.remove("is-blinking"), ms);
+    };
+
+    const blink = () => {
+        if (document.hidden || buddy.classList.contains("is-purring")) return;
+        closeLids(140);
+        if (Math.random() < 0.22) {
+            window.clearTimeout(secondBlinkTimer);
+            secondBlinkTimer = window.setTimeout(() => {
+                if (document.hidden || buddy.classList.contains("is-purring")) return;
+                closeLids(130);
+            }, 300);
+        }
+    };
+
+    const scheduleBlink = () => {
+        window.clearTimeout(blinkTimer);
+        blinkTimer = window.setTimeout(() => {
+            blink();
+            scheduleBlink();
+        }, 2400 + Math.random() * 3800);
+    };
+    scheduleBlink();
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            window.clearTimeout(blinkOpenTimer);
+            window.clearTimeout(secondBlinkTimer);
+            buddy.classList.remove("is-blinking");
+        }
+    });
+
     /* --- Звук: мурлыканье синтезируется через Web Audio, без внешних файлов --- */
     let audioCtx = null;
     let soundOn = true;

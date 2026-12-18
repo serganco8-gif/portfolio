@@ -2696,6 +2696,18 @@ a.contact-row__value:hover {
     z-index: 2;
 }
 
+/* Веки: появляются при моргании и пока персонаж мурлычет */
+.buddy__layer--lids {
+    z-index: 3;
+    opacity: 0;
+    transition: opacity .05s linear;
+}
+
+.buddy.is-blinking .buddy__layer--lids,
+.buddy.is-purring .buddy__layer--lids {
+    opacity: 1;
+}
+
 @media (hover: hover) {
     .buddy__stage:hover {
         transform: translateY(-3px) scale(1.03);
