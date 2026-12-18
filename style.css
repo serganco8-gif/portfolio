@@ -2700,7 +2700,6 @@ a.contact-row__value:hover {
 .buddy__layer--lids {
     z-index: 3;
     opacity: 0;
-    transition: opacity .05s linear;
 }
 
 .buddy.is-blinking .buddy__layer--lids,
