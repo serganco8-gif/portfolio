@@ -7,8 +7,8 @@
     <meta name="description" content="Резюме Сергея Дмитриевича Антипова — студента ЮУрГТК, будущего специалиста в области геодезии.">
     <title>Резюме — Сергей Антипов</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./style.css">
-    <script src="./main.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=5">
+    <script src="./main.js?v=5" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#resume">Перейти к резюме</a>
@@ -245,5 +245,23 @@
             <a class="to-top" href="#resume">Наверх <span aria-hidden="true">↑</span></a>
         </div>
     </footer>
+
+    <!-- Чиби-персонаж: следит за курсором, мурлычет и пускает сердечки -->
+    <aside class="buddy" aria-label="Чиби-персонаж">
+        <div class="buddy__float">
+            <span class="buddy__bubble" aria-hidden="true">мур-мур ♪</span>
+            <span class="buddy__hearts" aria-hidden="true"></span>
+            <button class="buddy__stage" type="button" aria-label="Чиби-персонаж. Нажмите, чтобы он замурлыкал">
+                <img class="buddy__layer buddy__layer--base" src="./buddy-base.png" alt="" width="340" height="346" draggable="false">
+                <img class="buddy__layer buddy__layer--eye" src="./buddy-eye-left.png" alt="" width="340" height="346" draggable="false" aria-hidden="true">
+                <img class="buddy__layer buddy__layer--eye" src="./buddy-eye-right.png" alt="" width="340" height="346" draggable="false" aria-hidden="true">
+                <img class="buddy__layer buddy__layer--front" src="./buddy-front.png" alt="" width="340" height="346" draggable="false" aria-hidden="true">
+            </button>
+            <button class="buddy__sound" type="button" aria-label="Выключить звук" aria-pressed="true" title="Звук мурлыканья">
+                <svg class="buddy__icon buddy__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.3V6.2L7.2 9.5H4z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+                <svg class="buddy__icon buddy__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.3V6.2L7.2 9.5H4z"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg>
+            </button>
+        </div>
+    </aside>
 </body>
 </html>

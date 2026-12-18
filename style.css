@@ -2619,6 +2619,283 @@ a.contact-row__value:hover {
 
 /* ---------- Адаптив ---------- */
 
+/* ==========================================================================
+   Чиби-персонаж: плавающий компаньон в правом нижнем углу
+   ========================================================================== */
+
+:root {
+    --buddy-w: clamp(96px, 9vw, 160px);
+    --buddy-edge: clamp(10px, 1.1vw, 18px);
+    --buddy-clear: calc(var(--buddy-w) + var(--buddy-edge) + 12px);
+}
+
+.buddy {
+    position: fixed;
+    z-index: 80;
+    right: var(--buddy-edge);
+    bottom: clamp(10px, 1.4vh, 16px);
+    width: var(--buddy-w);
+    font-family: var(--font);
+    pointer-events: none;
+}
+
+.buddy__float {
+    position: relative;
+    width: 100%;
+    pointer-events: auto;
+    transform-origin: 72% 100%;
+    animation: buddy-float 5.6s ease-in-out infinite;
+}
+
+.buddy__stage {
+    --look-x: 0;
+    --look-y: 0;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 340 / 346;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--buddy-w) * .12);
+    background: transparent;
+    filter:
+        drop-shadow(0 12px 10px rgba(43, 44, 46, .20))
+        drop-shadow(0 3px 3px rgba(43, 44, 46, .16));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .32s var(--ease), filter .32s var(--ease);
+}
+
+.buddy__stage:focus-visible {
+    outline: 3px solid var(--teal-deep);
+    outline-offset: 4px;
+}
+
+.buddy__layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.buddy__layer--base {
+    z-index: 0;
+}
+
+.buddy__layer--eye {
+    z-index: 1;
+    will-change: transform;
+    transform: translate(calc(var(--look-x, 0) * 1.76%), calc(var(--look-y, 0) * 1.01%));
+}
+
+.buddy__layer--front {
+    z-index: 2;
+}
+
+@media (hover: hover) {
+    .buddy__stage:hover {
+        transform: translateY(-3px) scale(1.03);
+        filter:
+            drop-shadow(0 16px 12px rgba(43, 44, 46, .24))
+            drop-shadow(0 4px 4px rgba(43, 44, 46, .18));
+    }
+}
+
+/* Облачко с «мур-мур» или подсказкой */
+.buddy__bubble {
+    position: absolute;
+    z-index: 5;
+    right: 4px;
+    bottom: calc(100% + 30px);
+    padding: 8px 14px;
+    border-radius: 16px 16px 4px 16px;
+    background: #fff;
+    box-shadow: 0 16px 32px -16px rgba(43, 44, 46, .45), 0 0 0 1px rgba(43, 44, 46, .04);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(.9);
+    transform-origin: 100% 100%;
+    transition: opacity .25s ease, transform .3s var(--ease);
+}
+
+.buddy.is-purring .buddy__bubble,
+.buddy.is-hinting .buddy__bubble {
+    opacity: 1;
+    transform: none;
+}
+
+/* Сердечки */
+.buddy__hearts {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+}
+
+.buddy__heart {
+    position: absolute;
+    left: var(--hx, 50%);
+    top: var(--hy, 34%);
+    width: var(--hs, 14px);
+    height: var(--hs, 14px);
+    margin: calc(var(--hs, 14px) / -2) 0 0 calc(var(--hs, 14px) / -2);
+    color: var(--hc, #e17967);
+    opacity: 0;
+    filter: drop-shadow(0 3px 4px rgba(43, 44, 46, .16));
+    animation: buddy-heart var(--hd, 1.4s) cubic-bezier(.22, .7, .3, 1) var(--hdl, 0s) forwards;
+    will-change: transform, opacity;
+}
+
+.buddy__heart svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Кнопка звука */
+.buddy__sound {
+    position: absolute;
+    z-index: 6;
+    top: -9px;
+    right: -9px;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 20px -8px rgba(43, 44, 46, .45), 0 0 0 1px rgba(43, 44, 46, .05);
+    color: var(--ink-2);
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .2s ease, transform .25s var(--ease), color .2s ease;
+}
+
+.buddy:hover .buddy__sound,
+.buddy__sound:focus-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.buddy__sound:hover {
+    color: var(--teal-deep);
+}
+
+.buddy__sound:focus-visible {
+    outline: 2px solid var(--teal-deep);
+    outline-offset: 2px;
+}
+
+.buddy__sound svg {
+    grid-area: 1 / 1;
+    width: 15px;
+    height: 15px;
+}
+
+.buddy__icon--off,
+.buddy.is-muted .buddy__icon--on {
+    display: none;
+}
+
+.buddy.is-muted .buddy__icon--off {
+    display: block;
+}
+
+@media (hover: none) {
+    .buddy__sound {
+        opacity: .95;
+        transform: none;
+    }
+
+    .buddy__bubble {
+        bottom: calc(100% + 36px);
+    }
+}
+
+/* Анимации персонажа */
+@keyframes buddy-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(.4deg); }
+}
+
+@keyframes buddy-heart {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.35) rotate(0deg);
+    }
+    16% {
+        opacity: 1;
+        transform: translate(calc(var(--hdx, 0px) * .14), -12px) scale(var(--hsc, 1)) rotate(var(--hr, 0deg));
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--hdx, 0px), var(--hdy, -90px)) scale(.7) rotate(calc(var(--hr, 0deg) * 2.4));
+    }
+}
+
+.buddy.is-purring .buddy__stage {
+    animation: buddy-purr .13s ease-in-out 8 alternate;
+    filter:
+        drop-shadow(0 0 9px rgba(82, 182, 188, .7))
+        drop-shadow(0 12px 10px rgba(43, 44, 46, .22));
+}
+
+@keyframes buddy-purr {
+    from { transform: scale(1, 1) rotate(0deg); }
+    to { transform: scale(1.045, .955) rotate(-1.6deg); }
+}
+
+/* Персонаж не перекрывает важные элементы страницы */
+@media (min-width: 1025px) {
+    .hero__meta {
+        margin-right: var(--buddy-clear);
+    }
+
+    .site-footer .footer-inner {
+        padding-right: var(--buddy-clear);
+    }
+
+    .resume-actions {
+        padding-right: calc(var(--buddy-clear) + 10px);
+    }
+}
+
+@media (max-width: 1024px) {
+    :root {
+        --buddy-w: 92px;
+    }
+
+    .site-footer {
+        padding-bottom: calc(var(--buddy-w) * 1.06 + 46px);
+    }
+}
+
+@media (max-width: 460px) {
+    :root {
+        --buddy-w: 84px;
+    }
+
+    .buddy__bubble {
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+}
+
 @media (max-width: 1240px) {
     .site-nav {
         gap: 0;
@@ -3063,6 +3340,7 @@ a.contact-row__value:hover {
     .resume-actions,
     .toast,
     .mobile-menu,
+    .buddy,
     .skip-link {
         display: none !important;
     }

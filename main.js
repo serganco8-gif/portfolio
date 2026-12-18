@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initPrint();
     initImageFallback();
     initBlobParallax();
+    initBuddy();
 });
 
 /* Шапка: тень при прокрутке */
@@ -244,4 +245,250 @@ function initBlobParallax() {
     hero.addEventListener("pointerleave", () => {
         blobs.forEach((blob) => { blob.style.translate = "0px 0px"; });
     });
+}
+
+/* Чиби-персонаж: взгляд за курсором, мурлыканье и сердечки */
+function initBuddy() {
+    const buddy = document.querySelector(".buddy");
+    if (!buddy) return;
+
+    const stage = buddy.querySelector(".buddy__stage");
+    const bubble = buddy.querySelector(".buddy__bubble");
+    const heartsBox = buddy.querySelector(".buddy__hearts");
+    const soundBtn = buddy.querySelector(".buddy__sound");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* --- Глаза следят за курсором --- */
+    if (stage) {
+        let targetX = 0;
+        let targetY = 0;
+        let curX = 0;
+        let curY = 0;
+        let frame = 0;
+
+        const applyLook = () => {
+            stage.style.setProperty("--look-x", curX.toFixed(3));
+            stage.style.setProperty("--look-y", curY.toFixed(3));
+        };
+
+        const step = () => {
+            frame = 0;
+            curX += (targetX - curX) * 0.2;
+            curY += (targetY - curY) * 0.2;
+            if (Math.abs(targetX - curX) < 0.004) curX = targetX;
+            if (Math.abs(targetY - curY) < 0.004) curY = targetY;
+            applyLook();
+            if (curX !== targetX || curY !== targetY) frame = window.requestAnimationFrame(step);
+        };
+
+        const kick = () => {
+            if (!frame) frame = window.requestAnimationFrame(step);
+        };
+
+        const lookAt = (clientX, clientY) => {
+            const rect = stage.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height * 0.42;
+            const dx = clientX - cx;
+            const dy = clientY - cy;
+            const dist = Math.hypot(dx, dy);
+            if (!dist) {
+                targetX = 0;
+                targetY = 0;
+                kick();
+                return;
+            }
+            const reach = Math.min(1, dist / 420);
+            targetX = (dx / dist) * reach;
+            targetY = (dy / dist) * reach;
+            kick();
+        };
+
+        const resetLook = () => {
+            targetX = 0;
+            targetY = 0;
+            kick();
+        };
+
+        window.addEventListener("pointermove", (event) => {
+            if (event.pointerType === "touch") return;
+            lookAt(event.clientX, event.clientY);
+        }, { passive: true });
+        window.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "touch") lookAt(event.clientX, event.clientY);
+        }, { passive: true });
+        document.documentElement.addEventListener("mouseleave", resetLook);
+        window.addEventListener("blur", resetLook);
+    }
+
+    /* --- Звук: мурлыканье синтезируется через Web Audio, без внешних файлов --- */
+    let audioCtx = null;
+    let soundOn = true;
+    try {
+        soundOn = window.localStorage.getItem("buddy-sound") !== "off";
+    } catch (error) {
+        soundOn = true;
+    }
+
+    const syncSound = () => {
+        buddy.classList.toggle("is-muted", !soundOn);
+        if (soundBtn) {
+            soundBtn.setAttribute("aria-pressed", String(soundOn));
+            soundBtn.setAttribute("aria-label", soundOn ? "Выключить звук" : "Включить звук");
+            soundBtn.title = soundOn ? "Звук мурлыканья включён" : "Звук мурлыканья выключен";
+        }
+    };
+    syncSound();
+
+    let lastPurrAt = 0;
+    const playPurr = () => {
+        if (!soundOn) return;
+        const nowMs = performance.now();
+        if (nowMs - lastPurrAt < 220) return;
+        lastPurrAt = nowMs;
+
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const sr = audioCtx.sampleRate;
+        const dur = 1.35;
+        const len = Math.floor(sr * dur);
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+
+        let brown = 0;
+        let lp = 0;
+        let lp2 = 0;
+        for (let i = 0; i < len; i++) {
+            const t = i / sr;
+            let env;
+            if (t < 0.12) env = t / 0.12;
+            else if (t < dur - 0.38) env = 1;
+            else env = Math.max(0, (dur - t) / 0.38);
+            env = env * env * (3 - 2 * env);
+
+            brown = (brown + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+
+            const rate = 24 + Math.sin(t * 2 * Math.PI * 0.9) * 1.4;
+            const pulse = Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * rate * t), 1.7);
+
+            const body = brown * 5.5
+                + Math.sin(2 * Math.PI * 58 * t) * 0.5
+                + Math.sin(2 * Math.PI * 116 * t + 0.5) * 0.16;
+            lp += 0.12 * (body - lp);
+            lp2 += 0.3 * (lp - lp2);
+
+            data[i] = lp2 * (0.22 + 0.78 * pulse) * env;
+        }
+
+        let peak = 0;
+        for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(data[i]));
+        if (peak > 0) {
+            for (let i = 0; i < len; i++) data[i] = (data[i] / peak) * 0.8;
+        }
+
+        // Короткое «мрр» в начале
+        const chirpLen = Math.floor(sr * 0.2);
+        let phase = 0;
+        for (let i = 0; i < chirpLen && i < len; i++) {
+            const t = i / sr;
+            const p = t / 0.2;
+            const freq = 380 + 260 * Math.sin(Math.PI * Math.min(1, p * 1.15)) + 18 * Math.sin(2 * Math.PI * 22 * t);
+            const cenv = Math.pow(Math.sin(Math.PI * p), 1.4) * 0.22;
+            phase += (2 * Math.PI * freq) / sr;
+            data[i] = Math.max(-1, Math.min(1, data[i] * (0.55 + 0.45 * p) + Math.sin(phase) * cenv));
+        }
+
+        try {
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            const gain = audioCtx.createGain();
+            gain.gain.value = Math.pow(10, -8 / 20);
+            src.connect(gain);
+            gain.connect(audioCtx.destination);
+            src.start();
+        } catch (error) {
+            /* звук не критичен для работы сайта */
+        }
+    };
+
+    if (soundBtn) {
+        soundBtn.addEventListener("click", () => {
+            soundOn = !soundOn;
+            try {
+                window.localStorage.setItem("buddy-sound", soundOn ? "on" : "off");
+            } catch (error) {
+                /* localStorage может быть недоступен */
+            }
+            syncSound();
+            if (soundOn) playPurr();
+        });
+    }
+
+    /* --- Сердечки --- */
+    const HEART_COLORS = ["#e17967", "#52b6bc", "#e9c24b", "#f08fa8", "#7aa7d9"];
+    const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.8c-.4 0-.8-.1-1.1-.4C7.3 17.2 2 13.2 2 8.2 2 5.3 4.2 3 7 3c1.9 0 3.6.9 5 2.7C13.4 3.9 15.1 3 17 3c2.8 0 5 2.3 5 5.2 0 5-5.3 9-8.9 12.2-.3.3-.7.4-1.1.4z"/></svg>';
+
+    const spawnHearts = () => {
+        if (!heartsBox) return;
+        const count = 6 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement("span");
+            heart.className = "buddy__heart";
+            heart.style.setProperty("--hx", (26 + Math.random() * 48).toFixed(1) + "%");
+            heart.style.setProperty("--hy", (12 + Math.random() * 22).toFixed(1) + "%");
+            heart.style.setProperty("--hs", (10 + Math.random() * 9).toFixed(1) + "px");
+            heart.style.setProperty("--hc", HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]);
+            heart.style.setProperty("--hdx", (Math.random() * 84 - 42).toFixed(0) + "px");
+            heart.style.setProperty("--hdy", (-(66 + Math.random() * 46)).toFixed(0) + "px");
+            heart.style.setProperty("--hr", (Math.random() * 40 - 20).toFixed(0) + "deg");
+            heart.style.setProperty("--hsc", (0.9 + Math.random() * 0.45).toFixed(2));
+            heart.style.setProperty("--hd", (1.25 + Math.random() * 0.55).toFixed(2) + "s");
+            heart.style.setProperty("--hdl", (Math.random() * 0.22).toFixed(2) + "s");
+            heart.innerHTML = HEART_SVG;
+            heartsBox.appendChild(heart);
+            heart.addEventListener("animationend", () => heart.remove(), { once: true });
+            window.setTimeout(() => heart.remove(), 2600);
+        }
+    };
+
+    /* --- Клик: мурлыканье, сердечки и облачко --- */
+    let bubbleTimer = 0;
+    let hintTimer = 0;
+    let hintShown = false;
+
+    const hideHint = () => {
+        buddy.classList.remove("is-hinting");
+        window.clearTimeout(hintTimer);
+    };
+
+    if (window.matchMedia("(min-width: 761px)").matches) {
+        window.setTimeout(() => {
+            if (hintShown || !bubble) return;
+            hintShown = true;
+            bubble.textContent = "Мур? Нажми на меня ♪";
+            buddy.classList.add("is-hinting");
+            hintTimer = window.setTimeout(hideHint, 5200);
+        }, 1800);
+    }
+
+    if (stage) {
+        stage.addEventListener("click", () => {
+            hintShown = true;
+            hideHint();
+            if (bubble) bubble.textContent = "мур-мур ♪";
+
+            buddy.classList.remove("is-purring");
+            void stage.offsetWidth;
+            buddy.classList.add("is-purring");
+
+            window.clearTimeout(bubbleTimer);
+            bubbleTimer = window.setTimeout(() => buddy.classList.remove("is-purring"), 1500);
+
+            playPurr();
+            if (!reduceMotion) spawnHearts();
+        });
+    }
 }
