@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCopyButtons();
     initPrint();
     initImageFallback();
+    initGallery();
     initBlobParallax();
     initBuddy();
 });
@@ -213,6 +214,79 @@ function initImageFallback() {
             if (probe.naturalWidth > 0) img.src = photo;
         });
         probe.src = photo;
+    });
+}
+
+/* Галерея: лайтбокс для кнопок .gallery-item[data-full] (подключается, когда в галерее есть фото) */
+function initGallery() {
+    const dialog = document.getElementById("gallery-lightbox");
+    const items = [...document.querySelectorAll(".gallery-item[data-full]")];
+    if (!dialog || !items.length) return;
+
+    const img = dialog.querySelector(".gallery-lightbox__img");
+    const caption = dialog.querySelector(".gallery-lightbox__caption");
+    const count = dialog.querySelector(".gallery-lightbox__count");
+    const closeBtn = dialog.querySelector(".gallery-lightbox__close");
+    const prevBtn = dialog.querySelector(".gallery-lightbox__nav--prev");
+    const nextBtn = dialog.querySelector(".gallery-lightbox__nav--next");
+    const multi = items.length > 1;
+    let index = 0;
+
+    const render = (nextIndex) => {
+        index = (nextIndex + items.length) % items.length;
+        const item = items[index];
+        const thumb = item.querySelector("img");
+        const text = item.getAttribute("data-caption") || "";
+        img.src = item.getAttribute("data-full") || "";
+        img.alt = thumb ? thumb.alt : text;
+        caption.textContent = text;
+        count.textContent = multi ? `${index + 1} / ${items.length}` : "";
+        if (prevBtn) prevBtn.hidden = !multi;
+        if (nextBtn) nextBtn.hidden = !multi;
+    };
+
+    const openAt = (i) => {
+        render(i);
+        if (typeof dialog.showModal === "function") {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+            document.body.classList.add("is-locked");
+        }
+    };
+
+    const close = () => {
+        if (typeof dialog.close === "function" && dialog.open) {
+            dialog.close();
+        } else {
+            dialog.removeAttribute("open");
+            document.body.classList.remove("is-locked");
+        }
+    };
+
+    items.forEach((item, i) => {
+        item.addEventListener("click", () => openAt(i));
+    });
+
+    dialog.addEventListener("close", () => document.body.classList.remove("is-locked"));
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) close();
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (prevBtn) prevBtn.addEventListener("click", () => render(index - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => render(index + 1));
+
+    dialog.addEventListener("keydown", (event) => {
+        if (!multi) return;
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            render(index - 1);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            render(index + 1);
+        }
     });
 }
 
