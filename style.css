@@ -2871,18 +2871,10 @@ a.contact-row__value:hover {
 
 /* ---------- 07. Галерея ---------- */
 
-.gallery-shell {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-    gap: clamp(10px, 1vw, 14px);
-    margin-top: clamp(28px, 3.4vw, 52px);
-}
-
 .gallery-intro {
     position: relative;
     display: flex;
+    grid-area: intro;
     flex-direction: column;
     padding: clamp(24px, 2.8vw, 42px);
     border-radius: var(--radius-card);
@@ -2960,114 +2952,16 @@ a.contact-row__value:hover {
     line-height: 1.2;
 }
 
-.gallery-slots {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(10px, 1vw, 14px);
-}
-
-.gallery-slot {
-    position: relative;
-    display: flex;
-    min-height: clamp(176px, 16vw, 214px);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(16px, 1.8vw, 24px);
-    border-radius: var(--radius-card);
-    color: var(--ink);
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.gallery-slot::before {
-    position: absolute;
-    z-index: -1;
-    top: -34%;
-    right: -22%;
-    width: 68%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .28);
-    content: "";
-}
-
-.gallery-slot--blue {
-    background: var(--blue);
-}
-
-.gallery-slot--yellow {
-    background: var(--yellow);
-}
-
-.gallery-slot--coral {
-    background: var(--coral-soft);
-}
-
-.gallery-slot--teal {
-    background: var(--teal-soft);
-}
-
-.gallery-slot__badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 11px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, .62);
-    color: var(--ink-2);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .07em;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
-.gallery-slot__num {
-    position: absolute;
-    top: clamp(18px, 1.9vw, 25px);
-    right: clamp(18px, 1.9vw, 25px);
-    color: rgba(43, 44, 46, .45);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .04em;
-}
-
-.gallery-slot__caption {
-    position: relative;
-    z-index: 1;
-    margin-top: auto;
-    padding-top: 24px;
-    padding-right: clamp(58px, 5.2vw, 80px);
-    font-size: clamp(15px, 1.35vw, 20px);
-    font-weight: 650;
-    letter-spacing: -.03em;
-    line-height: 1.15;
-}
-
-.gallery-slot__art {
-    position: absolute;
-    right: clamp(14px, 1.6vw, 20px);
-    bottom: clamp(14px, 1.6vw, 20px);
-    display: grid;
-    width: clamp(46px, 4vw, 58px);
-    height: clamp(46px, 4vw, 58px);
-    place-items: center;
-    border-radius: 34%;
-    background: rgba(255, 255, 255, .56);
-    color: var(--ink);
-}
-
-.gallery-slot__art svg {
-    width: 46%;
-    height: 46%;
-}
-
-/* Сетка для настоящих фото: подключается вместо .gallery-shell, когда появятся снимки */
+/* Бенто-сетка галереи: интро-карточка и 5 фото */
 
 .gallery-grid {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+        "intro intro intro intro wide wide wide wide wide wide wide wide"
+        "p1 p1 p1 p2 p2 p2 p3 p3 p3 p4 p4 p4";
     gap: clamp(10px, 1vw, 14px);
     margin-top: clamp(28px, 3.4vw, 52px);
 }
@@ -3076,24 +2970,78 @@ a.contact-row__value:hover {
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     padding: 0;
     border: 0;
     border-radius: var(--radius-card);
     background: var(--ink);
     overflow: hidden;
     cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
 }
+
+.gallery-item--wide {
+    grid-area: wide;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 300px;
+    background: #101113;
+}
+
+.gallery-item--wide img {
+    position: absolute;
+    inset: 0;
+}
+
+.gallery-item--p1 { grid-area: p1; }
+.gallery-item--p2 { grid-area: p2; }
+.gallery-item--p3 { grid-area: p3; }
+.gallery-item--p4 { grid-area: p4; }
 
 .gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--pos, 50% 50%);
     transition: transform .6s var(--ease);
 }
 
-.gallery-item:hover img {
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
     transform: scale(1.045);
+}
+
+.gallery-item:focus-visible {
+    outline: 3px solid var(--teal-deep);
+    outline-offset: 3px;
+}
+
+.gallery-item__zoom {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .82);
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .45);
+    color: var(--ink);
+    transition: transform .3s var(--ease), background-color .25s ease;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.gallery-item__zoom svg {
+    width: 16px;
+    height: 16px;
+}
+
+.gallery-item:hover .gallery-item__zoom,
+.gallery-item:focus-visible .gallery-item__zoom {
+    background: #fff;
+    transform: scale(1.08);
 }
 
 .gallery-item__caption {
@@ -3101,13 +3049,42 @@ a.contact-row__value:hover {
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 42px 18px 15px;
-    background: linear-gradient(to top, rgba(17, 18, 20, .78), rgba(17, 18, 20, 0));
+    padding: 44px 18px 15px;
+    background: linear-gradient(to top, rgba(17, 18, 20, .8), rgba(17, 18, 20, 0));
     color: #fff;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
     text-align: left;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .25);
+}
+
+.gallery-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.gallery-foot__icon {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--teal-deep);
+}
+
+.gallery-foot__icon svg {
+    width: 14px;
+    height: 14px;
 }
 
 /* Лайтбокс галереи */
@@ -4061,9 +4038,27 @@ a.contact-row__value:hover {
         align-items: start;
     }
 
-    .awards-board,
-    .gallery-shell {
+    .awards-board {
         grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "intro intro"
+            "wide wide"
+            "p1 p2"
+            "p3 p4";
+    }
+
+    .gallery-item {
+        aspect-ratio: 3 / 4;
+    }
+
+    .gallery-item--wide {
+        aspect-ratio: 16 / 9;
+        height: auto;
+        min-height: 0;
     }
 
     .award-hero {
@@ -4321,7 +4316,6 @@ a.contact-row__value:hover {
     }
 
     .awards-board,
-    .gallery-shell,
     .gallery-grid {
         margin-top: 26px;
     }
@@ -4412,32 +4406,43 @@ a.contact-row__value:hover {
         font-size: 12px;
     }
 
-    .gallery-slots {
+    .gallery-grid {
         gap: 8px;
     }
 
-    .gallery-slot {
-        min-height: 154px;
-        padding: 14px;
+    .gallery-intro__copy {
+        padding-top: 26px;
+    }
+
+    .gallery-intro__tags {
+        margin-top: 18px;
+    }
+
+    .gallery-item {
         border-radius: 20px;
     }
 
-    .gallery-slot__num {
-        top: 18px;
-        right: 16px;
+    .gallery-item__zoom {
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
     }
 
-    .gallery-slot__art {
-        right: 12px;
-        bottom: 12px;
-        width: 44px;
-        height: 44px;
+    .gallery-item__zoom svg {
+        width: 13px;
+        height: 13px;
     }
 
-    .gallery-slot__caption {
-        padding-top: 18px;
-        padding-right: 60px;
-        font-size: 15px;
+    .gallery-item__caption {
+        padding: 34px 12px 11px;
+        font-size: 12px;
+    }
+
+    .gallery-foot {
+        align-items: flex-start;
+        margin-top: 12px;
+        font-size: 12px;
     }
 
     .gallery-lightbox__bar {
@@ -4546,6 +4551,10 @@ a.contact-row__value:hover {
     .gallery-intro__tags li {
         padding: 6px 10px;
         font-size: 11px;
+    }
+
+    .gallery-item--wide {
+        aspect-ratio: 4 / 3;
     }
 
     .ladder__tag {
