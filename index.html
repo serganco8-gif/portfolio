@@ -7,7 +7,7 @@
     <meta name="description" content="Портфолио Сергея Антипова — студента Южно-Уральского государственного технического колледжа, будущего специалиста в области геодезии.">
     <title>Сергей Антипов — портфолио студента · будущий геодезист</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./style.css?v=10">
+    <link rel="stylesheet" href="./style.css?v=11">
     <script src="./main.js?v=10" defer></script>
 </head>
 <body>
@@ -491,13 +491,13 @@
                     <p class="kicker">Мои результаты</p>
                     <h2 class="section-title" id="achievements-title">Достижения</h2>
                 </div>
-                <p class="head-note">Победа в танковом турнире блогера EviL_BlackBerrY и будущие грамоты за учёбу, конкурсы и проекты. Нажмите на карточку, чтобы открыть весь список.</p>
+                <p class="head-note">Победа в танковом турнире блогера EviL_BlackBerrY и 8 примеров оформления грамот, сертификатов и наград. Нажмите на карточку, чтобы открыть весь список.</p>
             </div>
 
             <div class="awards-board">
                 <article class="award-hero reveal">
                     <div class="award-hero__top">
-                        <span class="award-hero__badge">1 достижение</span>
+                        <span class="award-hero__badge">1 победа · 8 примеров</span>
                         <span class="award-hero__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4.5v1.2A3.3 3.3 0 0 0 7.8 10.5M16 6h3.5v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg>
                         </span>
@@ -505,7 +505,7 @@
                     <div class="award-hero__copy">
                         <p class="award-hero__label">Мои результаты</p>
                         <h3 class="award-hero__title">Мои награды<br>и достижения</h3>
-                        <p class="award-hero__text">Победа в танковом турнире блогера EviL_BlackBerrY уже в списке. Остальные грамоты, сертификаты и награды появятся здесь, когда будут готовы.</p>
+                        <p class="award-hero__text">Настоящая запись пока одна — победа в танковом турнире блогера EviL_BlackBerrY. Остальные восемь карточек — примеры оформления, чтобы показать, как выглядят грамоты, сертификаты и награды в списке.</p>
                         <button class="award-hero__cta" type="button" data-awards-open="all" aria-haspopup="dialog">
                             <span>Открыть все достижения</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -522,7 +522,7 @@
                             <span class="award-slot__title">Награды и проекты</span>
                             <span class="award-slot__text">Турниры, конкурсы и инициативы</span>
                         </span>
-                        <span class="award-slot__tag">1 запись</span>
+                        <span class="award-slot__tag">3 записи</span>
                     </button>
                     <button class="award-slot award-slot--blue reveal" type="button" data-awards-open="diplomas" aria-haspopup="dialog" style="--delay: 120ms">
                         <span class="award-slot__icon" aria-hidden="true">
@@ -532,7 +532,7 @@
                             <span class="award-slot__title">Грамоты и дипломы</span>
                             <span class="award-slot__text">Учёба и конкурсы</span>
                         </span>
-                        <span class="award-slot__tag">Скоро</span>
+                        <span class="award-slot__tag">4 примера</span>
                     </button>
                     <button class="award-slot award-slot--teal reveal" type="button" data-awards-open="certificates" aria-haspopup="dialog" style="--delay: 180ms">
                         <span class="award-slot__icon" aria-hidden="true">
@@ -542,7 +542,7 @@
                             <span class="award-slot__title">Сертификаты и курсы</span>
                             <span class="award-slot__text">Обучение и практика</span>
                         </span>
-                        <span class="award-slot__tag">Скоро</span>
+                        <span class="award-slot__tag">2 примера</span>
                     </button>
                 </div>
             </div>
@@ -796,17 +796,18 @@
                     <p class="awards-modal__kicker">Все достижения</p>
                     <h2 class="awards-modal__title" id="awards-modal-title">Награды и грамоты</h2>
                 </div>
-                <span class="awards-modal__count">1 достижение</span>
+                <span class="awards-modal__count">1 победа · 8 примеров</span>
                 <button class="awards-modal__close" type="button" aria-label="Закрыть список достижений">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
                 </button>
             </header>
 
             <div class="awards-modal__body">
-                <!-- Настоящие награды: добавьте .award-card в нужную группу и уберите из неё .awards-empty.
-                     Шаблон записи:
+                <!-- Настоящие награды: добавьте .award-card в нужную группу (как карточку с турниром).
+                     Демо-примеры — это .award-card.award-card--demo с тегом .award-card__tag--demo; заменяйте их на настоящие записи.
+                     Шаблон настоящей записи:
                      <article class="award-card">
-                         <span class="award-card__medal" aria-hidden="true">…иконка медали…</span>
+                         <span class="award-card__medal award-card__medal--silver" aria-hidden="true">…иконка медали…</span>
                          <div class="award-card__body">
                              <p class="award-card__meta">Дата или организатор</p>
                              <h4 class="award-card__title">Название грамоты или награды</h4>
@@ -815,10 +816,15 @@
                          <span class="award-card__tag">Награда</span>
                      </article>
                 -->
+                <p class="awards-modal__notice">
+                    <span class="awards-modal__notice-tag">Демо</span>
+                    <span>8 карточек с пометкой «Пример» показывают оформление списка. Настоящая запись пока одна — победа в танковом турнире блогера EviL_BlackBerrY.</span>
+                </p>
+
                 <section class="awards-group" data-awards-group="awards">
                     <div class="awards-group__head">
                         <h3 class="awards-group__title">Награды и проекты</h3>
-                        <span class="awards-group__count">1 запись</span>
+                        <span class="awards-group__count">1 победа · 2 примера</span>
                     </div>
                     <article class="award-card">
                         <span class="award-card__medal" aria-hidden="true">
@@ -831,39 +837,111 @@
                         </div>
                         <span class="award-card__tag">Победа</span>
                     </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Конкурс</p>
+                            <h4 class="award-card__title">Медаль за победу в конкурсе сборки ПК</h4>
+                            <p class="award-card__text">Образец оформления награды за победу в конкурсе по сборке и настройке компьютеров.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal award-card__medal--bronze" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Проект</p>
+                            <h4 class="award-card__title">Награда за лучший медиапроект</h4>
+                            <p class="award-card__text">Образец оформления награды за творческий проект в сфере видео и графики.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
                 </section>
 
                 <section class="awards-group" data-awards-group="diplomas">
                     <div class="awards-group__head">
                         <h3 class="awards-group__title">Грамоты и дипломы</h3>
+                        <span class="awards-group__count">4 примера</span>
                     </div>
-                    <div class="awards-empty">
-                        <span class="awards-empty__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h4"/></svg>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
                         </span>
-                        <div>
-                            <p class="awards-empty__title">Пока нет записей</p>
-                            <p class="awards-empty__text">Здесь появятся грамоты и дипломы за учёбу и конкурсы.</p>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Конкурс</p>
+                            <h4 class="award-card__title">Грамота за 1 место в конкурсе по геодезии</h4>
+                            <p class="award-card__text">Образец оформления грамоты за победу в конкурсе по профилю специальности.</p>
                         </div>
-                    </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal award-card__medal--silver" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Олимпиада</p>
+                            <h4 class="award-card__title">Диплом призёра олимпиады по строительным дисциплинам</h4>
+                            <p class="award-card__text">Образец оформления диплома за призовое место в предметной олимпиаде.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal award-card__medal--bronze" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Проект</p>
+                            <h4 class="award-card__title">Грамота за лучший проект по благоустройству</h4>
+                            <p class="award-card__text">Образец оформления грамоты за проект, выполненный в рамках учёбы.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal award-card__medal--silver" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Конкурс</p>
+                            <h4 class="award-card__title">Диплом участника конкурса профессионального мастерства</h4>
+                            <p class="award-card__text">Образец оформления диплома за участие в конкурсе по специальности.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
                 </section>
 
                 <section class="awards-group" data-awards-group="certificates">
                     <div class="awards-group__head">
                         <h3 class="awards-group__title">Сертификаты и курсы</h3>
+                        <span class="awards-group__count">2 примера</span>
                     </div>
-                    <div class="awards-empty">
-                        <span class="awards-empty__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2 4 2-1-8M10.2 9.2 11.5 10.5 14 8"/></svg>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
                         </span>
-                        <div>
-                            <p class="awards-empty__title">Пока нет записей</p>
-                            <p class="awards-empty__text">Здесь появятся сертификаты об обучении и пройденных курсах.</p>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Курс</p>
+                            <h4 class="award-card__title">Сертификат о прохождении курса по AutoCAD</h4>
+                            <p class="award-card__text">Образец оформления сертификата о курсе по компьютерной графике и черчению.</p>
                         </div>
-                    </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
+                    <article class="award-card award-card--demo">
+                        <span class="award-card__medal award-card__medal--bronze" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Пример · Курс</p>
+                            <h4 class="award-card__title">Сертификат о прохождении курса по основам геодезии</h4>
+                            <p class="award-card__text">Образец оформления сертификата о курсе по геодезическим измерениям.</p>
+                        </div>
+                        <span class="award-card__tag award-card__tag--demo">Пример</span>
+                    </article>
                 </section>
 
-                <p class="awards-modal__foot">Список пополняется: новые грамоты, сертификаты и награды появятся здесь.</p>
+                <p class="awards-modal__foot">Карточки с пометкой «Пример» показывают, как будет выглядеть настоящая грамота или награда после добавления.</p>
             </div>
         </div>
     </dialog>

@@ -2824,43 +2824,42 @@ a.contact-row__value:hover {
     white-space: nowrap;
 }
 
-.awards-empty {
+.award-card__tag--demo {
+    background: var(--lav);
+    color: var(--ink-2);
+}
+
+.award-card--demo {
+    border: 1px solid rgba(43, 44, 46, .09);
+    background: rgba(255, 255, 255, .68);
+    box-shadow: none;
+}
+
+.awards-modal__notice {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 18px;
-    border: 1.5px dashed rgba(43, 44, 46, .2);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, .45);
-}
-
-.awards-empty__icon {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 auto;
-    place-items: center;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--muted);
-}
-
-.awards-empty__icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.awards-empty__title {
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.awards-empty__text {
-    margin-top: 3px;
-    color: var(--muted);
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--yellow-soft);
+    color: var(--ink-2);
     font-size: 12.5px;
-    line-height: 1.45;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.awards-modal__notice-tag {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
 .awards-modal__foot {
@@ -4408,10 +4407,9 @@ a.contact-row__value:hover {
         justify-self: start;
     }
 
-    .awards-empty {
-        align-items: flex-start;
-        padding: 14px;
-        border-radius: 18px;
+    .awards-modal__notice {
+        padding: 10px 12px;
+        font-size: 12px;
     }
 
     .gallery-slots {
@@ -4561,6 +4559,23 @@ a.contact-row__value:hover {
     .footer-inner {
         justify-content: center;
         text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .award-hero__top {
+        gap: 8px;
+    }
+
+    .award-hero__badge {
+        padding: 6px 9px;
+        font-size: 9.5px;
+        letter-spacing: .04em;
+    }
+
+    .award-hero__icon {
+        width: 50px;
+        height: 50px;
     }
 }
 
