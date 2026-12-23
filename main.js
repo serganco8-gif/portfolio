@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initPrint();
     initImageFallback();
     initGallery();
+    initAwards();
     initBlobParallax();
     initBuddy();
 });
@@ -288,6 +289,59 @@ function initGallery() {
             render(index + 1);
         }
     });
+}
+
+/* Достижения: карточки категорий и кнопка открывают общий список наград */
+function initAwards() {
+    const dialog = document.getElementById("awards-modal");
+    if (!dialog) return;
+
+    const openers = [...document.querySelectorAll("[data-awards-open]")];
+    const closeBtn = dialog.querySelector(".awards-modal__close");
+    const body = dialog.querySelector(".awards-modal__body");
+    if (!openers.length) return;
+
+    const open = (group) => {
+        if (typeof dialog.showModal === "function") {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+            document.body.classList.add("is-locked");
+        }
+        if (!body) return;
+        body.scrollTop = 0;
+        const target = group && group !== "all"
+            ? dialog.querySelector(`[data-awards-group="${group}"]`)
+            : null;
+        if (target) {
+            requestAnimationFrame(() => {
+                body.scrollTop = Math.max(0, target.offsetTop - 16);
+            });
+        }
+    };
+
+    const close = () => {
+        if (typeof dialog.close === "function" && dialog.open) {
+            dialog.close();
+        } else {
+            dialog.removeAttribute("open");
+            document.body.classList.remove("is-locked");
+        }
+    };
+
+    openers.forEach((opener) => {
+        opener.addEventListener("click", () => open(opener.dataset.awardsOpen));
+    });
+
+    dialog.addEventListener("close", () => {
+        document.body.classList.remove("is-locked");
+    });
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) close();
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
 }
 
 /* Лёгкий параллакс декоративных пятен в hero */

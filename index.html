@@ -7,8 +7,8 @@
     <meta name="description" content="Портфолио Сергея Антипова — студента Южно-Уральского государственного технического колледжа, будущего специалиста в области геодезии.">
     <title>Сергей Антипов — портфолио студента · будущий геодезист</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./style.css?v=9">
-    <script src="./main.js?v=9" defer></script>
+    <link rel="stylesheet" href="./style.css?v=10">
+    <script src="./main.js?v=10" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#about">Перейти к содержанию</a>
@@ -491,55 +491,59 @@
                     <p class="kicker">Мои результаты</p>
                     <h2 class="section-title" id="achievements-title">Достижения</h2>
                 </div>
-                <p class="head-note">Грамоты, дипломы и награды за учёбу, конкурсы и проекты. Раздел уже готов — здесь скоро появятся первые записи.</p>
+                <p class="head-note">Победа в танковом турнире блогера EviL_BlackBerrY и будущие грамоты за учёбу, конкурсы и проекты. Нажмите на карточку, чтобы открыть весь список.</p>
             </div>
 
             <div class="awards-board">
                 <article class="award-hero reveal">
                     <div class="award-hero__top">
-                        <span class="award-hero__badge">Скоро здесь</span>
+                        <span class="award-hero__badge">1 достижение</span>
                         <span class="award-hero__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4.5v1.2A3.3 3.3 0 0 0 7.8 10.5M16 6h3.5v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg>
                         </span>
                     </div>
                     <div class="award-hero__copy">
-                        <p class="award-hero__label">Раздел наполняется</p>
-                        <h3 class="award-hero__title">Здесь появятся<br>мои достижения</h3>
-                        <p class="award-hero__text">Каждое достижение займёт своё место с датой, описанием и фотографией документа — от первых грамот до наград за проекты.</p>
+                        <p class="award-hero__label">Мои результаты</p>
+                        <h3 class="award-hero__title">Мои награды<br>и достижения</h3>
+                        <p class="award-hero__text">Победа в танковом турнире блогера EviL_BlackBerrY уже в списке. Остальные грамоты, сертификаты и награды появятся здесь, когда будут готовы.</p>
+                        <button class="award-hero__cta" type="button" data-awards-open="all" aria-haspopup="dialog">
+                            <span>Открыть все достижения</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </button>
                     </div>
                 </article>
 
-                <div class="award-slots" role="list" aria-label="Категории будущих достижений">
-                    <article class="award-slot award-slot--blue reveal" role="listitem" style="--delay: 60ms">
-                        <span class="award-slot__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h4"/></svg>
-                        </span>
-                        <div class="award-slot__body">
-                            <h3 class="award-slot__title">Грамоты и дипломы</h3>
-                            <p class="award-slot__text">Учёба и конкурсы</p>
-                        </div>
-                        <span class="award-slot__tag">Скоро</span>
-                    </article>
-                    <article class="award-slot award-slot--teal reveal" role="listitem" style="--delay: 120ms">
-                        <span class="award-slot__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2 4 2-1-8M10.2 9.2 11.5 10.5 14 8"/></svg>
-                        </span>
-                        <div class="award-slot__body">
-                            <h3 class="award-slot__title">Сертификаты и курсы</h3>
-                            <p class="award-slot__text">Обучение и практика</p>
-                        </div>
-                        <span class="award-slot__tag">Скоро</span>
-                    </article>
-                    <article class="award-slot award-slot--coral reveal" role="listitem" style="--delay: 180ms">
+                <div class="award-slots" aria-label="Категории достижений">
+                    <button class="award-slot award-slot--coral reveal" type="button" data-awards-open="awards" aria-haspopup="dialog" style="--delay: 60ms">
                         <span class="award-slot__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg>
                         </span>
-                        <div class="award-slot__body">
-                            <h3 class="award-slot__title">Награды и проекты</h3>
-                            <p class="award-slot__text">Конкурсы и инициативы</p>
-                        </div>
+                        <span class="award-slot__body">
+                            <span class="award-slot__title">Награды и проекты</span>
+                            <span class="award-slot__text">Турниры, конкурсы и инициативы</span>
+                        </span>
+                        <span class="award-slot__tag">1 запись</span>
+                    </button>
+                    <button class="award-slot award-slot--blue reveal" type="button" data-awards-open="diplomas" aria-haspopup="dialog" style="--delay: 120ms">
+                        <span class="award-slot__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h4"/></svg>
+                        </span>
+                        <span class="award-slot__body">
+                            <span class="award-slot__title">Грамоты и дипломы</span>
+                            <span class="award-slot__text">Учёба и конкурсы</span>
+                        </span>
                         <span class="award-slot__tag">Скоро</span>
-                    </article>
+                    </button>
+                    <button class="award-slot award-slot--teal reveal" type="button" data-awards-open="certificates" aria-haspopup="dialog" style="--delay: 180ms">
+                        <span class="award-slot__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2 4 2-1-8M10.2 9.2 11.5 10.5 14 8"/></svg>
+                        </span>
+                        <span class="award-slot__body">
+                            <span class="award-slot__title">Сертификаты и курсы</span>
+                            <span class="award-slot__text">Обучение и практика</span>
+                        </span>
+                        <span class="award-slot__tag">Скоро</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -783,6 +787,85 @@
         <button class="gallery-lightbox__nav gallery-lightbox__nav--next" type="button" aria-label="Следующее фото">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
         </button>
+    </dialog>
+
+    <dialog class="awards-modal" id="awards-modal" aria-labelledby="awards-modal-title">
+        <div class="awards-modal__inner">
+            <header class="awards-modal__head">
+                <div class="awards-modal__heading">
+                    <p class="awards-modal__kicker">Все достижения</p>
+                    <h2 class="awards-modal__title" id="awards-modal-title">Награды и грамоты</h2>
+                </div>
+                <span class="awards-modal__count">1 достижение</span>
+                <button class="awards-modal__close" type="button" aria-label="Закрыть список достижений">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </header>
+
+            <div class="awards-modal__body">
+                <!-- Настоящие награды: добавьте .award-card в нужную группу и уберите из неё .awards-empty.
+                     Шаблон записи:
+                     <article class="award-card">
+                         <span class="award-card__medal" aria-hidden="true">…иконка медали…</span>
+                         <div class="award-card__body">
+                             <p class="award-card__meta">Дата или организатор</p>
+                             <h4 class="award-card__title">Название грамоты или награды</h4>
+                             <p class="award-card__text">За что получена.</p>
+                         </div>
+                         <span class="award-card__tag">Награда</span>
+                     </article>
+                -->
+                <section class="awards-group" data-awards-group="awards">
+                    <div class="awards-group__head">
+                        <h3 class="awards-group__title">Награды и проекты</h3>
+                        <span class="awards-group__count">1 запись</span>
+                    </div>
+                    <article class="award-card">
+                        <span class="award-card__medal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 5M16 3l-2 5"/><circle cx="12" cy="14" r="6"/><path d="m12 10.8.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z"/></svg>
+                        </span>
+                        <div class="award-card__body">
+                            <p class="award-card__meta">Танковый турнир</p>
+                            <h4 class="award-card__title">Победа в танковом турнире блогера EviL_BlackBerrY</h4>
+                            <p class="award-card__text">Выиграл танковый турнир, который проводил блогер EviL_BlackBerrY.</p>
+                        </div>
+                        <span class="award-card__tag">Победа</span>
+                    </article>
+                </section>
+
+                <section class="awards-group" data-awards-group="diplomas">
+                    <div class="awards-group__head">
+                        <h3 class="awards-group__title">Грамоты и дипломы</h3>
+                    </div>
+                    <div class="awards-empty">
+                        <span class="awards-empty__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h4"/></svg>
+                        </span>
+                        <div>
+                            <p class="awards-empty__title">Пока нет записей</p>
+                            <p class="awards-empty__text">Здесь появятся грамоты и дипломы за учёбу и конкурсы.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="awards-group" data-awards-group="certificates">
+                    <div class="awards-group__head">
+                        <h3 class="awards-group__title">Сертификаты и курсы</h3>
+                    </div>
+                    <div class="awards-empty">
+                        <span class="awards-empty__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-1 8 4-2 4 2-1-8M10.2 9.2 11.5 10.5 14 8"/></svg>
+                        </span>
+                        <div>
+                            <p class="awards-empty__title">Пока нет записей</p>
+                            <p class="awards-empty__text">Здесь появятся сертификаты об обучении и пройденных курсах.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <p class="awards-modal__foot">Список пополняется: новые грамоты, сертификаты и награды появятся здесь.</p>
+            </div>
+        </div>
     </dialog>
 </body>
 </html>
