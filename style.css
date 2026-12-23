@@ -2184,6 +2184,134 @@ a.contact-row__value:hover {
     height: 17px;
 }
 
+/* Соцсети в блоке контактов: кнопки-ссылки */
+
+.contact-socials {
+    margin-top: 26px;
+}
+
+.contact-socials__label {
+    margin-bottom: 12px;
+    color: #9ea1ad;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.contact-socials__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.social-btn {
+    display: inline-flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 15px 8px 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--ink);
+    transition: transform .3s var(--ease), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 32px -20px rgba(0, 0, 0, .65);
+}
+
+.social-btn:active {
+    transform: translateY(0) scale(.98);
+}
+
+.social-btn__icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--ink);
+    transition: background-color .3s ease, color .3s ease, transform .35s var(--ease);
+}
+
+.social-btn__icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.social-btn:hover .social-btn__icon {
+    transform: scale(1.07) rotate(-4deg);
+}
+
+.social-btn--tiktok .social-btn__icon {
+    background: var(--coral-soft);
+}
+
+.social-btn--tiktok:hover .social-btn__icon {
+    background: var(--coral);
+}
+
+.social-btn--telegram .social-btn__icon {
+    background: var(--blue-soft);
+}
+
+.social-btn--telegram:hover .social-btn__icon {
+    background: var(--blue);
+}
+
+.social-btn--vk .social-btn__icon {
+    background: var(--teal-soft);
+}
+
+.social-btn--vk:hover .social-btn__icon {
+    background: var(--teal);
+}
+
+.social-btn__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.social-btn__name {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+
+.social-btn__meta {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.social-btn__arrow {
+    display: grid;
+    width: 16px;
+    height: 16px;
+    margin-left: 2px;
+    color: var(--muted);
+    place-items: center;
+    transition: transform .3s var(--ease), color .3s ease;
+}
+
+.social-btn__arrow svg {
+    width: 16px;
+    height: 16px;
+}
+
+.social-btn:hover .social-btn__arrow {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+}
+
 /* ---------- Подвал ---------- */
 
 .site-footer {
@@ -3242,6 +3370,22 @@ a.contact-row__value:hover {
 
     .contact-actions .pill {
         flex: 1 1 200px;
+    }
+
+    .contact-socials {
+        margin-top: 22px;
+    }
+
+    .contact-socials__row {
+        flex-direction: column;
+    }
+
+    .social-btn {
+        width: 100%;
+    }
+
+    .social-btn__arrow {
+        margin-left: auto;
     }
 
     .mobile-menu__list a {
